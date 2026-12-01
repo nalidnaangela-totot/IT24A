@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-    <html lang="en">
+   
+<html lang="en">
         <head>
                 <meta charset="UTF-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,7 +22,6 @@ button { padding: 10px 15px; margin: 5px; cursor: pointer; }
     .container { flex-direction: column; }
     #map { height: 400px; flex: none; }
 }
-
     </style>
 
         </head>
@@ -95,7 +95,9 @@ map.on('click', e => {
     getWeatherByCoordinates(e.latlng.lat, e.latlng.lng);
 });
 
+
 // Get Current Weather and Forecast
+
 
 async function getWeatherByCoordinates(lat, lon) {
     document.getElementById("locationResult").innerHTML = "Loading weather...";
@@ -149,7 +151,6 @@ async function getWeatherByCoordinates(lat, lon) {
 
         const forecastResponse = await fetch(`${url}forecast?${params}`);
         if (!forecastResponse.ok) throw new Error("Unable to retrieve forecast.");
-
         const forecastData = await forecastResponse.json();
 
         document.getElementById("forecastResult").innerHTML = `
